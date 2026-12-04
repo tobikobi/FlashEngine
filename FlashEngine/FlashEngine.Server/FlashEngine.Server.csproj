@@ -20,8 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DomainService\FlashEngine.DomainService.csproj" />
+    <ProjectReference Include="..\FlashEngine.DomainService\FlashEngine.DomainService.csproj" />
     <ProjectReference Include="..\FlashEngine.Domain\FlashEngine.Domain.csproj" />
-    <ProjectReference Include="..\Infrastructure\FlashEngine.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
