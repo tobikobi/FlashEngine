@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="DomainService/FlashEngine.DomainService.csproj" />
+  <Project Path="FlashEngine.AppHost/FlashEngine.AppHost.csproj" />
+  <Project Path="FlashEngine.Domain/FlashEngine.Domain.csproj" />
+  <Project Path="FlashEngine.Server/FlashEngine.Server.csproj" />
+  <Project Path="Infrastructure/FlashEngine.Infrastructure.csproj" />
+</Solution>
