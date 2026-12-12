@@ -2,7 +2,8 @@ CREATE TABLE users (
     user_id SERIAL PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
-    role VARCHAR(20) NOT NULL DEFAULT 'Customer'
+    role VARCHAR(20) NOT NULL DEFAULT 'Customer',
+    password_hash VARCHAR(255) NOT NULL DEFAULT ''
 );
 
 CREATE TABLE products (

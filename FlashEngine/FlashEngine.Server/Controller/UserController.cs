@@ -1,41 +1,66 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FlashEngine.DomainService.Interface;
+using FlashEngine.Server.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.JsonWebTokens;
+using System.Security.Claims;
 
 namespace FlashEngine.Server.Controller
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UserController : ControllerBase
+    public class UserController(IUserService userService) : ControllerBase
     {
-        // GET: api/<UserController>
-        [HttpGet]
-        public IEnumerable<string> Get()
+        [HttpPost("register")]
+        public async Task<ActionResult<AuthResponse>> RegisterUser([FromBody] RegisterRequest registerRequest, CancellationToken ct)
         {
-            return new string[] { "value1", "value2" };
+            try
+            {
+                var token = await userService.RegisterAsync(
+                registerRequest.UserName,
+                registerRequest.Email,
+                registerRequest.Password,
+                registerRequest.Role,
+                ct);
+
+                return Ok(new AuthResponse(token));
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
 
-        // GET api/<UserController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        [HttpPost("login")]
+        public async Task<ActionResult<AuthResponse>> LoginUser([FromBody] LoginRequest loginRequest, CancellationToken ct)
         {
-            return "value";
+            try
+            {
+                var token = await userService.LoginAsync(
+                loginRequest.Email,
+                loginRequest.Password,
+                ct);
+
+                return Ok(new AuthResponse(token));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
 
-        // POST api/<UserController>
-        [HttpPost]
-        public void Post([FromBody] string value)
+        [HttpGet("me")]
+        public async Task<ActionResult<UserProfileResponse>> GetSelfProfile(CancellationToken ct)
         {
-        }
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                          ?? User.FindFirstValue(JwtRegisteredClaimNames.Sub);
+            if (!int.TryParse(userIdClaim, out var userId))
+                return Unauthorized();
+            var user = await userService.GetUserAsync(userId, ct);
+            if (user is null)
+                return NotFound();
 
-        // PUT api/<UserController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<UserController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            return Ok(new UserProfileResponse(user.UserId, user.UserName, user.Email, user.Role));
         }
     }
+
 }

@@ -5,3 +5,4 @@
 /FlashEngine/.vs
 bin/
 obj/
+/.vs/*
