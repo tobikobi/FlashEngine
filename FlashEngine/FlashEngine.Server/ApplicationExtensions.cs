@@ -1,6 +1,10 @@
 using FlashEngine.Domain.Interface;
+using FlashEngine.Domain.Repository;
+using FlashEngine.DomainService.Interface;
+using FlashEngine.DomainService.Service;
 using FlashEngine.Infrastructure.Auth;
 using FlashEngine.Infrastructure.Data;
+using FlashEngine.Infrastructure.Data.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -22,6 +26,18 @@ public static class ApplicationExtensions
         builder.Services.AddControllers();
 
         builder.Services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+        //DI registrations
+        builder.Services.AddScoped<IUserService, UserService>();
+        builder.Services.AddScoped<IOrderService, OrderService>();
+        builder.Services.AddScoped<IPaymentService, PaymentService>();
+        builder.Services.AddScoped<IProductService, ProductService>();
+        builder.Services.AddScoped<IOutboxMessageService, OutboxMessageService>();
+
+        builder.Services.AddScoped<IUserRepository, UserRepository>();
+        builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+        builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+        builder.Services.AddScoped<IProductRepository, ProductRepository>();
+        builder.Services.AddScoped<IOutboxMessageRepository, OutboxMessageRepository>();
 
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
