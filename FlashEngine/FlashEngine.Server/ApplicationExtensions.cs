@@ -6,6 +6,7 @@ using FlashEngine.Infrastructure.Auth;
 using FlashEngine.Infrastructure.Data;
 using FlashEngine.Infrastructure.Data.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
@@ -19,7 +20,8 @@ public static class ApplicationExtensions
         builder.AddRedisClientBuilder("cache")
             .WithOutputCache();
 
-        builder.AddNpgsqlDbContext<AppDbContext>("flashsaledb");
+        builder.AddNpgsqlDbContext<AppDbContext>("flashsaledb",
+            configureDbContextOptions: options => options.UseSnakeCaseNamingConvention());
 
         builder.Services.AddProblemDetails();
         builder.Services.AddOpenApi();

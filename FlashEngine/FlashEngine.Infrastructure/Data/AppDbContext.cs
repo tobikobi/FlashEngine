@@ -22,6 +22,18 @@ namespace FlashEngine.Infrastructure.Data
             modelBuilder.Entity<Order>().ToTable("orders");
             modelBuilder.Entity<Payment>().ToTable("payments");
             modelBuilder.Entity<OutboxMessage>().ToTable("outbox_messages");
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.Role)
+                .HasConversion<string>();
+
+            modelBuilder.Entity<Order>()
+                .Property(o => o.Status)
+                .HasConversion<string>();
+
+            modelBuilder.Entity<Payment>()
+                .Property(p => p.Status)
+                .HasConversion<string>();
         }
     }
 }

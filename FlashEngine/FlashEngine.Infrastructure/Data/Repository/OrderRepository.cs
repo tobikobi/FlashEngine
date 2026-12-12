@@ -21,7 +21,6 @@ namespace FlashEngine.Infrastructure.Data.Repository
             {
                 return null;
             }
-            existingOrder.ProductQuantities = order.ProductQuantities;
             existingOrder.Status = order.Status;
             await context.SaveChangesAsync(ct);
             return existingOrder;
