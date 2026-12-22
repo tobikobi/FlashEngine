@@ -1,6 +1,6 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var cache = builder.AddRedis("cache");
+var cache = builder.AddRedis("cache").WithRedisInsight();
 
 var postgres = builder.AddPostgres("postgres")
     .WithDataVolume() // Persist DB data across container restarts
